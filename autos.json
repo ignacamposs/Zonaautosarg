@@ -54,7 +54,7 @@
     "modelo": "Palio Attractive 2016",
     "anio": 2016,
     "km": 84000,
-    "precio": 0,
+    "precio": 14250000,
     "moneda": "ARS",
     "transmision": "Manual",
     "combustible": "Nafta",
@@ -248,7 +248,8 @@
       "img/auto-55-1.webp",
       "img/auto-55-2.webp"
     ],
-    "descripcion": "Versión Take \n 1.0 - 75CV \n Servicios al día"
+    "descripcion": "Versión Take \n 1.0 - 75CV \n Servicios al día",
+    "vendido" : true
   },
   {
     "id": 54,
@@ -366,7 +367,7 @@
     "modelo": "Koleos Privilege 4x4",
     "anio": 2012,
     "km": 130000,
-    "precio": 0,
+    "precio": 17000000,
     "moneda": "",
     "transmision": "Manual",
     "combustible": "Nafta",
