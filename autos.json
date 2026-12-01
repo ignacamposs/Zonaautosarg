@@ -412,7 +412,9 @@
       "img/auto-49-10.webp",
       "img/auto-49-8.webp"
     ],
-    "descripcion": "Versión Privilege \n 2.5 - 170CV \n Tracción 4x4 \n Cuero - Navegador \n Servicios al día"
+    "descripcion": "Versión Privilege \n 2.5 - 170CV \n Tracción 4x4 \n Cuero - Navegador \n Servicios al día",
+    "vendido": true,
+    "reservado": false
   },
   {
     "id": 48,
