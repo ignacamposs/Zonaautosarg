@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | Zona Autos Bariloche</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
+
+  <!-- Barra superior -->
+  <header class="border-b border-zinc-800 bg-zinc-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Gestión de Stock</span>
+        <h1 class="text-xl font-bold text-white">Zona Autos — Panel Privado</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-zinc-400 hidden sm:inline">{{ autos|length }} vehículos publicados</span>
+        <form action="/publicar" method="POST" onsubmit="return confirm('¿Subir todos los cambios de autos.json e imágenes a la web ahora?');">
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-600/20 transition cursor-pointer">
+            🚀 Publicar cambios en la web
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Mensajes de confirmación / error -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2">
+          {% for category, message in messages %}
+            <div class="px-4 py-3 rounded-xl text-sm font-medium border {{ 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' if category == 'ok' else 'bg-red-500/10 border-red-500/30 text-red-300' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- COLUMNA IZQUIERDA: FORMULARIO CARGA NUEVO AUTO -->
+      <section class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">+ Cargar Nuevo Vehículo</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Subí fotos directo en .HEIC (iPhone), .JPG o .PNG. Se convierten solas a .WEBP.</p>
+        </div>
+
+        <form action="/agregar" method="POST" enctype="multipart/form-data" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Marca</label>
+              <input type="text" name="marca" required placeholder="Ej: Toyota" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Modelo y Versión</label>
+              <input type="text" name="modelo" required placeholder="Ej: Hilux DX Pack 4x4" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Año</label>
+              <input type="number" name="anio" required min="1980" max="2030" value="2023" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Kilómetros</label>
+              <input type="number" name="km" required min="0" placeholder="Ej: 45000" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label class="block text-xs text-zinc-400 mb-1">Precio (sin puntos)</label>
+              <input type="number" name="precio" required min="0" placeholder="Ej: 26500000" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Moneda</label>
+              <select name="moneda" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm">
+                <option value="ARS">ARS ($)</option>
+                <option value="USD">USD (U$S)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Transmisión</label>
+              <select name="transmision" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm">
+                <option value="Manual">Manual</option>
+                <option value="Automática">Automática</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Combustible</label>
+              <select name="combustible" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm">
+                <option value="Nafta">Nafta</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Nafta / GNC">Nafta / GNC</option>
+                <option value="Híbrido">Híbrido</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Descripción (un ítem por línea)</label>
+            <textarea name="descripcion" rows="4" placeholder="Versión Big Bend&#10;1.5 - 184CV&#10;Tracción 4x4&#10;Única dueña" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+
+          <div class="bg-zinc-950 border border-dashed border-zinc-700 rounded-xl p-4">
+            <label class="block text-xs font-semibold text-amber-400 mb-2">
+              📸 Fotos del vehículo (.HEIC, .JPG, .PNG, .WEBP)
+            </label>
+            <input type="file" name="fotos" multiple required accept=".heic,.heif,image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-white hover:file:bg-zinc-700 cursor-pointer" />
+            <p class="text-[11px] text-zinc-500 mt-2">La primera foto seleccionada quedará como portada (luego podés cambiarla).</p>
+          </div>
+
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-sm transition cursor-pointer">
+            Guardar Auto y Convertir Fotos a WEBP
+          </button>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: LISTADO DE STOCK ACTUAL -->
+      <section class="lg:col-span-7 space-y-4">
+        <h2 class="text-lg font-bold text-white">Stock Actual en autos.json</h2>
+
+        {% for auto in autos %}
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800 pb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">#{{ auto.id }}</span>
+                  <h3 class="text-base font-bold text-white">{{ auto.marca }} {{ auto.modelo }}</h3>
+                  {% if auto.vendido %}
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-zinc-200 text-zinc-950 px-2 py-0.5 rounded-full">Vendido</span>
+                  {% elif auto.reservado %}
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-orange-500 text-white px-2 py-0.5 rounded-full">Reservado</span>
+                  {% endif %}
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">
+                  {{ auto.anio }} • {{ "{:,}".format(auto.km).replace(",", ".") }} km • {{ auto.combustible }} • {{ auto.transmision }}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <form action="/estado/{{ auto.id }}/reservado" method="POST">
+                  <button type="submit" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer {{ 'bg-orange-500 text-white border-orange-400 font-semibold' if auto.reservado else 'bg-zinc-950 hover:bg-zinc-800 text-orange-400 border-zinc-700' }}">
+                    🟠 {{ 'Quitar Reservado' if auto.reservado else 'Reservado' }}
+                  </button>
+                </form>
+
+                <form action="/estado/{{ auto.id }}/vendido" method="POST">
+                  <button type="submit" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer {{ 'bg-zinc-200 text-zinc-950 border-white font-semibold' if auto.vendido else 'bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border-zinc-700' }}">
+                    🏷 {{ 'Quitar Vendido' if auto.vendido else 'Vendido' }}
+                  </button>
+                </form>
+
+                <form action="/eliminar/{{ auto.id }}" method="POST" onsubmit="return confirm('¿Seguro que querés eliminar definitivamente el #{{ auto.id }} ({{ auto.marca }} {{ auto.modelo }}) y borrar sus fotos y HTML?');">
+                  <button type="submit" class="text-xs bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    🗑 Eliminar
+                  </button>
+                </form>
+              </div>
+            </div>
+            <!-- Galería de miniaturas con selector de portada -->
+            <div>
+              <p class="text-[11px] text-zinc-400 mb-2">Fotos ({{ auto.imagenes|length }}) — Hacé clic en "Hacer portada" para cambiar la principal:</p>
+              <div class="flex gap-2 overflow-x-auto pb-2">
+                {% for img_path in auto.imagenes %}
+                  <div class="relative shrink-0 w-24 h-20 rounded-lg overflow-hidden border {{ 'border-amber-400 ring-2 ring-amber-400/40' if loop.index0 == 0 else 'border-zinc-700' }} group">
+                    <img src="/{{ img_path }}" alt="Foto" class="w-full h-full object-cover" />
+                    {% if loop.index0 == 0 %}
+                      <span class="absolute top-1 left-1 bg-amber-400 text-zinc-950 text-[9px] font-bold px-1.5 py-0.5 rounded">PORTADA</span>
+                    {% else %}
+                      <form action="/portada/{{ auto.id }}/{{ loop.index0 }}" method="POST" class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                        <button type="submit" class="text-[10px] bg-white text-zinc-950 font-semibold px-2 py-1 rounded cursor-pointer">
+                          Portada
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Formulario rápido de edición -->
+            <details class="group">
+              <summary class="cursor-pointer text-xs font-semibold text-amber-400 hover:text-amber-300 select-none">
+                ✏️ Editar precio, datos o agregar más fotos ▾
+              </summary>
+
+              <form action="/editar/{{ auto.id }}" method="POST" enctype="multipart/form-data" class="mt-4 pt-4 border-t border-zinc-800 space-y-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Marca</label>
+                    <input type="text" name="marca" value="{{ auto.marca }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] text-zinc-400 mb-1">Modelo</label>
+                    <input type="text" name="modelo" value="{{ auto.modelo }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Año</label>
+                    <input type="number" name="anio" value="{{ auto.anio }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">KM</label>
+                    <input type="number" name="km" value="{{ auto.km }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Precio</label>
+                    <input type="number" name="precio" value="{{ auto.precio }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Moneda</label>
+                    <select name="moneda" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs">
+                      <option value="ARS" {{ 'selected' if auto.moneda == 'ARS' }}>ARS</option>
+                      <option value="USD" {{ 'selected' if auto.moneda == 'USD' }}>USD</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Transmisión</label>
+                    <select name="transmision" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs">
+                      <option value="Manual" {{ 'selected' if auto.transmision == 'Manual' }}>Manual</option>
+                      <option value="Automática" {{ 'selected' if auto.transmision == 'Automática' }}>Automática</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Combustible</label>
+                    <input type="text" name="combustible" value="{{ auto.combustible }}" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] text-zinc-400 mb-1">Agregar fotos extra (.HEIC / .JPG / .WEBP)</label>
+                    <input type="file" name="fotos_extra" multiple accept=".heic,.heif,image/*" class="w-full text-xs text-zinc-400" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] text-zinc-400 mb-1">Descripción</label>
+                  <textarea name="descripcion" rows="3" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs">{{ auto.descripcion }}</textarea>
+                </div>
+
+                <button type="submit" class="bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                  Guardar cambios en #{{ auto.id }}
+                </button>
+              </form>
+            </details>
+          </article>
+        {% endfor %}
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>
