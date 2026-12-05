@@ -124,7 +124,7 @@
       "img/auto-61-10.webp"
     ],
     "descripcion": "Versión Confortline \n 3.0 V6 - 258CV \n Tracción 4x4 \n Levas al volante \n Único dueño \n Servicios oficiales \n Garantía oficial \n Neumáticos nuevos",
-    "vendido": true,
+    "vendido": false,
     "reservado": false
   },
   {
@@ -904,7 +904,9 @@
       "img/auto-30-10.webp",
       "img/auto-30-11.webp"
     ],
-    "descripcion": "Version Highline \n Traccion 4x4 \n 2.0 - 180CV \n Cuero \n Servicios al dia"
+    "descripcion": "Version Highline \n Traccion 4x4 \n 2.0 - 180CV \n Cuero \n Servicios al dia",
+    "vendido": true,
+    "reservado": false
   },
   {
     "id": 28,
@@ -1288,7 +1290,9 @@
       "img/auto-3-10.webp",
       "img/auto-3-11.webp"
     ],
-    "descripcion": "1.4 - 98CV \n Servicios al dia \n Única Mano"
+    "descripcion": "1.4 - 98CV \n Servicios al dia \n Única Mano",
+    "vendido": true,
+    "reservado": false
   },
   {
     "id": 6,
