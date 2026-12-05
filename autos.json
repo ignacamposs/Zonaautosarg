@@ -879,7 +879,9 @@
       "img/auto-31-10.webp",
       "img/auto-31-11.webp"
     ],
-    "descripcion": "Version Life \n 1.6 - 16V - 115CV \n Cuero \n Servicios al dia \n Única Mano"
+    "descripcion": "Version Life \n 1.6 - 16V - 115CV \n Cuero \n Servicios al dia \n Única Mano",
+    "vendido": true,
+    "reservado": false
   },
   {
     "id": 29,
