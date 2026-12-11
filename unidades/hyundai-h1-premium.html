@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -11,6 +11,7 @@
     <meta property="og:image" content="https://zonaautosarg.com/img/auto-27-1.webp">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="icon" type="image/x-icon" href="../prueba1.ico">
+    <link rel="stylesheet" href="../style.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../unidad-schema.js" defer></script>
     <script src="../unidad.js" defer></script>
@@ -31,13 +32,13 @@
 
             <div class="space-y-4">
                 <div class="relative group overflow-hidden rounded-[40px] border border-white/5 shadow-2xl bg-[#282828]">
-                    <button onclick="nextPrev(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all">
+                    <button onclick="nextPrev(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                     </button>
 
                     <img id="main-img" src="../img/auto-27-1.webp" class="w-full aspect-square object-cover transition-all duration-500" alt="Auto">
 
-                    <button onclick="nextPrev(1)" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all">
+                    <button onclick="nextPrev(1)" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                     </button>
                 </div>
@@ -73,7 +74,7 @@
                     <div class="text-gray-400 text-xs uppercase font-bold mb-2 tracking-widest">Precio</div>
                     <div class="text-white mb-8 flex items-baseline">
                         <span id="currency-label" class="text-3xl font-light opacity-50">$</span>
-                        <span id="car-price" class="text-3xl sm:text-5xl md:text-6xl font-black ml-3 tracking-tighter">32.000.000</span>
+                        <span id="car-price" class="text-3xl sm:text-5xl md:text-6xl font-black ml-3 tracking-tighter">31.000.000</span>
                     </div>
 
                     <button onclick="sendWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-5 rounded-2xl font-black text-lg transition-all flex items-center justify-center gap-3 shadow-xl shadow-green-900/20 active:scale-[0.98]">
@@ -102,7 +103,7 @@
                 <h3 class="text-lg font-bold mb-6 uppercase tracking-wider italic">Explorar</h3>
                 <ul class="space-y-4 text-gray-400">
                     <li><a href="../catalogo.html" class="hover:text-[#ff6600] transition-colors">Usados Seleccionados</a></li>
-                    <li><a href="#" class="hover:text-[#ff6600] transition-colors">Financiación</a></li>
+                    <li><a href="../contact.html" class="hover:text-[#ff6600] transition-colors">Financiación</a></li>
                     <li><a href="../contact.html" class="hover:text-[#ff6600] transition-colors">Vende tu Auto</a></li>
                 </ul>
             </div>

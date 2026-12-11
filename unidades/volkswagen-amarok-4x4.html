@@ -33,13 +33,13 @@
 
             <div class="space-y-4">
                 <div class="relative group overflow-hidden rounded-[40px] border border-white/5 shadow-2xl bg-[#282828]">
-                    <button onclick="nextPrev(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all">
+                    <button onclick="nextPrev(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                     </button>
 
                     <img id="main-img" src="../img/auto-47-1.webp" class="w-full aspect-square object-cover transition-all duration-500" alt="Volkswagen Amarok 4x4">
 
-                    <button onclick="nextPrev(1)" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all">
+                    <button onclick="nextPrev(1)" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 p-3 rounded-full opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                     </button>
                 </div>
@@ -104,7 +104,7 @@ Permuto y Financio</p>
                 <h3 class="text-lg font-bold mb-6 uppercase tracking-wider italic">Explorar</h3>
                 <ul class="space-y-4 text-gray-400">
                     <li><a href="../catalogo.html" class="hover:text-[#ff6600] transition-colors">Usados Seleccionados</a></li>
-                    <li><a href="#" class="hover:text-[#ff6600] transition-colors">Financiación</a></li>
+                    <li><a href="../contact.html" class="hover:text-[#ff6600] transition-colors">Financiación</a></li>
                     <li><a href="../contact.html" class="hover:text-[#ff6600] transition-colors">Vende tu Auto</a></li>
                 </ul>
             </div>
@@ -126,17 +126,17 @@ Permuto y Financio</p>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const fotosDeEsteAuto = [
-                "../img/auto-47-1.webp",
-                "../img/auto-47-2.webp",
-                "../img/auto-47-3.webp",
-                "../img/auto-47-4.webp",
-                "../img/auto-47-5.webp",
-                "../img/auto-47-6.webp",
-                "../img/auto-47-7.webp",
-                "../img/auto-47-8.webp",
-                "../img/auto-47-9.webp",
-                "../img/auto-47-10.webp",
-                "../img/auto-47-11.webp",
+                "img/auto-47-1.webp",
+                "img/auto-47-2.webp",
+                "img/auto-47-3.webp",
+                "img/auto-47-4.webp",
+                "img/auto-47-5.webp",
+                "img/auto-47-6.webp",
+                "img/auto-47-7.webp",
+                "img/auto-47-8.webp",
+                "img/auto-47-9.webp",
+                "img/auto-47-10.webp",
+                "img/auto-47-11.webp",
             ];
             if (typeof initSlider === 'function') {
                 initSlider(fotosDeEsteAuto);

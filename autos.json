@@ -1,5 +1,30 @@
 [
   {
+    "id": 66,
+    "marca": "Toyota",
+    "modelo": "Corolla XEI",
+    "anio": 2023,
+    "km": 88000,
+    "precio": 35500000,
+    "moneda": "ARS",
+    "transmision": "Automática",
+    "combustible": "Nafta",
+    "imagenes": [
+      "img/auto-66-5.webp",
+      "img/auto-66-6.webp",
+      "img/auto-66-7.webp",
+      "img/auto-66-8.webp",
+      "img/auto-66-9.webp",
+      "img/auto-66-10.webp",
+      "img/auto-66-11.webp",
+      "img/auto-66-1.webp",
+      "img/auto-66-2.webp",
+      "img/auto-66-3.webp",
+      "img/auto-66-4.webp"
+    ],
+    "descripcion": "2.0 - 170 CV\nFundas de cuero a medida\nServicios Oficiales\nGarantia Oficial"
+  },
+  {
     "id": 65,
     "marca": "Hyundai",
     "modelo": "Tucson GL",
@@ -74,7 +99,8 @@
       "img/auto-63-10.webp",
       "img/auto-63-11.webp"
     ],
-    "descripcion": "Versión Big Bend \n 1.5 - 184CV \n Tracción 4x4 \n 5 modos de manejo \n Única dueña \n Servicios oficiales \n Garantía oficial"
+    "descripcion": "Versión Big Bend \n 1.5 - 184CV \n Tracción 4x4 \n 5 modos de manejo \n Única dueña \n Servicios oficiales \n Garantía oficial",
+    "vendido": true
   },
   {
     "id": 62,
@@ -104,7 +130,7 @@
   {
     "id": 61,
     "marca": "Volkswagen",
-    "modelo": "Amarok V6 Confortline 2023",
+    "modelo": "Amarok V6 Confortline 4x4 2023",
     "anio": 2023,
     "km": 80000,
     "precio": 46000000,
@@ -398,7 +424,7 @@
     "anio": 2012,
     "km": 130000,
     "precio": 17000000,
-    "moneda": "",
+    "moneda": "ARS",
     "transmision": "Manual",
     "combustible": "Nafta",
     "imagenes": [
@@ -421,7 +447,7 @@
   {
     "id": 48,
     "marca": "Mercedes Benz",
-    "modelo": "Sprinter 311",
+    "modelo": "Sprinter 311 FURGÓN MIXTO 4+1",
     "anio": 2023,
     "km": 59900,
     "precio": 53500000,
@@ -966,7 +992,7 @@
     "modelo": "H1 Premium",
     "anio": 2015,
     "km": 146000,
-    "precio": 32000000,
+    "precio": 31000000,
     "moneda": "ARS",
     "transmision": "Automática",
     "combustible": "Nafta",
