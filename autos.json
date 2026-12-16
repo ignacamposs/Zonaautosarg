@@ -1,5 +1,30 @@
 [
   {
+    "id": 67,
+    "marca": "Mercedes Benz",
+    "modelo": "Sprinter",
+    "anio": 2025,
+    "km": 15000,
+    "precio": 67000000,
+    "moneda": "ARS",
+    "transmision": "Manual",
+    "combustible": "Nafta",
+    "imagenes": [
+      "img/auto-67-3.webp",
+      "img/auto-67-4.webp",
+      "img/auto-67-5.webp",
+      "img/auto-67-8.webp",
+      "img/auto-67-6.webp",
+      "img/auto-67-7.webp",
+      "img/auto-67-11.webp",
+      "img/auto-67-1.webp",
+      "img/auto-67-2.webp",
+      "img/auto-67-9.webp",
+      "img/auto-67-10.webp"
+    ],
+    "descripcion": "Version 314 3665 4+1\n2.0 - 143CV\nServicio Oficial\nGarantia de fabrica\nPosibilidad de facturarla"
+  },
+  {
     "id": 66,
     "marca": "Toyota",
     "modelo": "Corolla XEI",
