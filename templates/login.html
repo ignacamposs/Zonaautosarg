@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Autos — Acceso Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#1a1a1a] text-white min-h-screen flex items-center justify-center px-6">
+    <div class="w-full max-w-sm bg-[#222] border border-white/10 rounded-3xl p-8 shadow-2xl">
+        <div class="text-center mb-6">
+            <span class="text-red-500 font-black text-xl tracking-tight">ZONA AUTOS</span>
+            <p class="text-gray-400 text-xs uppercase tracking-widest mt-1">Panel de Administración</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="bg-red-950/50 border border-red-800 text-red-300 px-4 py-3 rounded-xl mb-5 text-sm">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}" class="space-y-4">
+            <div>
+                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    Contraseña
+                </label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    autofocus
+                    autocomplete="current-password"
+                    class="w-full bg-[#1a1a1a] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-red-500 transition-colors"
+                    placeholder="••••••••"
+                />
+            </div>
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl transition-colors">
+                Ingresar
+            </button>
+        </form>
+    </div>
+</body>
+</html>

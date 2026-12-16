@@ -1,6 +1,33 @@
 // index.js - SOLO PARA HOME, CATÁLOGO Y 0KM
 
 let todosLosAutos = [];
+const ARS_POR_USD = 1200; // Referencia aproximada solo para ordenar ARS y USD juntos
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function normalizarTexto(str) {
+    return String(str ?? '')
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+function slugifySegment(str) {
+    return normalizarTexto(str).replace(/\s+/g, '-');
+}
+
+function precioComparableARS(auto) {
+    if (!auto.precio || auto.precio <= 0) return 0;
+    return auto.moneda === 'USD' ? auto.precio * ARS_POR_USD : auto.precio;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // --- MENÚ MOBILE ---
@@ -21,27 +48,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- BUSCADOR DEL HERO (Home) ---
-    const searchBtn = document.querySelector('section button');
-    const searchInput = document.querySelector('section input');
-
-    if (searchBtn && searchInput) {
-        searchBtn.addEventListener('click', () => {
-            const valor = searchInput.value.trim();
-            window.location.href = valor !== "" ? `catalogo.html?marca=${encodeURIComponent(valor)}` : `catalogo.html`;
+    // --- BUSCADOR EN NAVBAR (Desktop y Mobile) ---
+    document.querySelectorAll('.nav-search-form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = form.querySelector('input');
+            const valor = (input ? input.value : '').trim();
+            window.location.href = valor !== "" ? `catalogo.html?q=${encodeURIComponent(valor)}` : `catalogo.html`;
         });
-        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+    });
+
+    // --- FILTROS EN VIVO (Catálogo) ---
+    const inputBuscar = document.getElementById('filtro-buscar');
+    if (inputBuscar) {
+        inputBuscar.addEventListener('input', () => aplicarFiltrosLaterales(false));
     }
 
-    // --- ORDENAMIENTO (Catálogo) ---
-    const selectOrden = document.getElementById('filtro-orden');
-    if (selectOrden) {
-        selectOrden.addEventListener('change', () => aplicarFiltrosLaterales());
-    }
+    ['filtro-marca', 'filtro-transmision', 'filtro-combustible', 'filtro-precio', 'filtro-orden'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => aplicarFiltrosLaterales(false));
+    });
 
     // --- SKELETONS mientras carga ---
-    if (document.getElementById('contenedor-catalogo'))  mostrarSkeletons('contenedor-catalogo', 6);
-    if (document.getElementById('contenedor-0km'))       mostrarSkeletons('contenedor-0km', 4);
+    if (document.getElementById('contenedor-catalogo'))   mostrarSkeletons('contenedor-catalogo', 6);
+    if (document.getElementById('contenedor-0km'))        mostrarSkeletons('contenedor-0km', 4);
     if (document.getElementById('contenedor-destacados')) mostrarSkeletons('contenedor-destacados', 4);
 
     // --- CARGA DE DATOS ---
@@ -71,6 +101,27 @@ function mostrarSkeletons(idContenedor, cantidad = 6) {
     contenedor.innerHTML = Array(cantidad).fill(card).join('');
 }
 
+function poblarMarcasCatalogo(autosUsados) {
+    const selectMarca = document.getElementById('filtro-marca');
+    if (!selectMarca) return;
+
+    const marcasUnicas = [...new Set(autosUsados.map(a => a.marca.trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'es'));
+
+    selectMarca.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Todas las marcas';
+    selectMarca.appendChild(defaultOpt);
+
+    marcasUnicas.forEach(marca => {
+        const opt = document.createElement('option');
+        opt.value = marca;
+        opt.textContent = marca;
+        selectMarca.appendChild(opt);
+    });
+}
+
 // --- CARGA Y RENDERIZADO INICIAL ---
 async function cargarDatosYRenderizar() {
     try {
@@ -85,24 +136,48 @@ async function cargarDatosYRenderizar() {
 
         // CATÁLOGO
         if (document.getElementById('contenedor-catalogo')) {
+            const usados = todosLosAutos.filter(a => a.km > 0);
+            poblarMarcasCatalogo(usados);
+
             const params = new URLSearchParams(window.location.search);
-            const marcaFiltro = params.get('marca');
+            const marcaParam = (params.get('marca') || '').trim();
+            const queryParam = (params.get('q') || '').trim();
 
-            let filtrados = todosLosAutos.filter(a => a.km > 0);
+            const selectMarca = document.getElementById('filtro-marca');
+            const inputBuscar = document.getElementById('filtro-buscar');
 
-            if (marcaFiltro) {
-                filtrados = filtrados.filter(a => a.marca.toLowerCase() === marcaFiltro.toLowerCase());
-                const selectMarca = document.getElementById('filtro-marca');
+            if (marcaParam && selectMarca) {
+                let matched = false;
+                for (const option of selectMarca.options) {
+                    if (option.value.toLowerCase() === marcaParam.toLowerCase()) {
+                        selectMarca.value = option.value;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched && inputBuscar) {
+                    inputBuscar.value = marcaParam;
+                }
+            }
+
+            if (queryParam) {
+                let matchedBrand = '';
                 if (selectMarca) {
-                    for (let option of selectMarca.options) {
-                        if (option.value.toLowerCase() === marcaFiltro.toLowerCase()) {
-                            selectMarca.value = option.value;
+                    for (const option of selectMarca.options) {
+                        if (option.value && option.value.toLowerCase() === queryParam.toLowerCase()) {
+                            matchedBrand = option.value;
                             break;
                         }
                     }
                 }
+                if (matchedBrand && selectMarca) {
+                    selectMarca.value = matchedBrand;
+                } else if (inputBuscar) {
+                    inputBuscar.value = queryParam;
+                }
             }
-            renderizarTarjetas(filtrados, 'contenedor-catalogo', marcaFiltro || '');
+
+            aplicarFiltrosLaterales(false);
         }
 
         // 0KM
@@ -116,40 +191,70 @@ async function cargarDatosYRenderizar() {
 }
 
 // --- FILTROS LATERALES + ORDENAMIENTO ---
-window.aplicarFiltrosLaterales = function() {
+window.aplicarFiltrosLaterales = function(shouldScroll = true) {
+    const elBuscar = document.getElementById('filtro-buscar');
     const elMarca = document.getElementById('filtro-marca');
+    const elTransmision = document.getElementById('filtro-transmision');
+    const elCombustible = document.getElementById('filtro-combustible');
     const elOrden = document.getElementById('filtro-orden');
     const elPrecio = document.getElementById('filtro-precio');
     if (!elMarca) return;
 
+    const textoBuscar = elBuscar ? elBuscar.value.trim() : '';
+    const terminos = normalizarTexto(textoBuscar).split(/\s+/).filter(Boolean);
     const marcaSeleccionada = elMarca.value;
+    const transmisionSeleccionada = elTransmision ? elTransmision.value : '';
+    const combustibleSeleccionado = elCombustible ? elCombustible.value : '';
     const ordenSeleccionado = elOrden ? elOrden.value : '';
     const precioSeleccionado = elPrecio ? elPrecio.value : '';
 
     let filtrados = todosLosAutos.filter(a => a.km > 0);
 
+    if (terminos.length > 0) {
+        filtrados = filtrados.filter(a => {
+            const haystack = normalizarTexto(
+                `${a.marca} ${a.modelo} ${a.anio} ${a.transmision} ${a.combustible} ${a.descripcion || ''}`
+            );
+            return terminos.every(t => haystack.includes(t));
+        });
+    }
+
     if (marcaSeleccionada !== "") {
         filtrados = filtrados.filter(a => a.marca === marcaSeleccionada);
     }
 
-    if (precioSeleccionado !== "") {
+    if (transmisionSeleccionada !== "") {
+        filtrados = filtrados.filter(a => normalizarTexto(a.transmision) === normalizarTexto(transmisionSeleccionada));
+    }
+
+    if (combustibleSeleccionado !== "") {
+        filtrados = filtrados.filter(a => normalizarTexto(a.combustible) === normalizarTexto(combustibleSeleccionado));
+    }
+
+    if (precioSeleccionado === "USD") {
+        filtrados = filtrados.filter(a => a.moneda === "USD");
+    } else if (precioSeleccionado !== "") {
         const [min, max] = precioSeleccionado.split('-').map(Number);
-        filtrados = filtrados.filter(a => a.precio > 0 && a.precio >= min && a.precio <= max);
+        filtrados = filtrados.filter(a => a.moneda !== "USD" && a.precio > 0 && a.precio >= min && a.precio <= max);
     }
 
     if (ordenSeleccionado === 'precio-asc') {
         filtrados.sort((a, b) => {
-            if (a.precio === 0 && b.precio === 0) return 0;
-            if (a.precio === 0) return 1;
-            if (b.precio === 0) return -1;
-            return a.precio - b.precio;
+            const pa = precioComparableARS(a);
+            const pb = precioComparableARS(b);
+            if (pa === 0 && pb === 0) return 0;
+            if (pa === 0) return 1;
+            if (pb === 0) return -1;
+            return pa - pb;
         });
     } else if (ordenSeleccionado === 'precio-desc') {
         filtrados.sort((a, b) => {
-            if (a.precio === 0 && b.precio === 0) return 0;
-            if (a.precio === 0) return 1;
-            if (b.precio === 0) return -1;
-            return b.precio - a.precio;
+            const pa = precioComparableARS(a);
+            const pb = precioComparableARS(b);
+            if (pa === 0 && pb === 0) return 0;
+            if (pa === 0) return 1;
+            if (pb === 0) return -1;
+            return pb - pa;
         });
     } else if (ordenSeleccionado === 'anio-desc') {
         filtrados.sort((a, b) => b.anio - a.anio);
@@ -157,65 +262,125 @@ window.aplicarFiltrosLaterales = function() {
         filtrados.sort((a, b) => a.km - b.km);
     }
 
-    renderizarTarjetas(filtrados, 'contenedor-catalogo', marcaSeleccionada);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const precioLabel = elPrecio && precioSeleccionado ? elPrecio.options[elPrecio.selectedIndex]?.textContent : '';
+    renderizarTarjetas(filtrados, 'contenedor-catalogo', {
+        q: textoBuscar,
+        marca: marcaSeleccionada,
+        transmision: transmisionSeleccionada,
+        combustible: combustibleSeleccionado,
+        precio: precioSeleccionado ? precioLabel : '',
+    });
+
+    if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 };
 
-// --- LIMPIAR FILTRO ACTIVO ---
+// --- LIMPIAR FILTROS ACTIVOS ---
 window.limpiarFiltros = function() {
-    const select = document.getElementById('filtro-marca');
-    if (select) select.value = '';
-    aplicarFiltrosLaterales();
+    ['filtro-buscar', 'filtro-marca', 'filtro-transmision', 'filtro-combustible', 'filtro-precio', 'filtro-orden'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    if (window.location.search) {
+        window.history.replaceState({}, '', window.location.pathname);
+    }
+    aplicarFiltrosLaterales(false);
 };
 
-// --- BARRA DE INFO: contador + filtro activo ---
-function actualizarInfoFiltros(count, marcaActiva) {
+function crearChipFiltro(texto, onClear) {
+    const chip = document.createElement('span');
+    chip.className = 'flex items-center gap-2 bg-red-600/20 text-red-400 border border-red-600/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider';
+    chip.textContent = texto + ' ';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hover:text-white transition-colors leading-none';
+    btn.title = 'Quitar filtro';
+    btn.textContent = '✕';
+    btn.addEventListener('click', onClear);
+
+    chip.appendChild(btn);
+    return chip;
+}
+
+// --- BARRA DE INFO: contador + filtros activos ---
+function actualizarInfoFiltros(count, filtros = {}) {
     const infoDiv = document.getElementById('info-filtros');
     if (!infoDiv) return;
 
     const label = count === 1 ? 'resultado' : 'resultados';
-    let html = `<span class="text-gray-400 text-sm">${count} ${label}</span>`;
+    infoDiv.innerHTML = '';
 
-    if (marcaActiva) {
-        html += `
-            <span class="flex items-center gap-2 bg-red-600/20 text-red-400 border border-red-600/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                ${marcaActiva}
-                <button onclick="limpiarFiltros()" class="hover:text-white transition-colors leading-none" title="Limpiar filtro">✕</button>
-            </span>`;
-    }
+    const countSpan = document.createElement('span');
+    countSpan.className = 'text-gray-400 text-sm';
+    countSpan.textContent = `${count} ${label}`;
+    infoDiv.appendChild(countSpan);
 
-    infoDiv.innerHTML = html;
+    const limpiarCampo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+        if (window.location.search) {
+            window.history.replaceState({}, '', window.location.pathname);
+        }
+        aplicarFiltrosLaterales(false);
+    };
+
+    if (filtros.q) infoDiv.appendChild(crearChipFiltro(`"${filtros.q}"`, () => limpiarCampo('filtro-buscar')));
+    if (filtros.marca) infoDiv.appendChild(crearChipFiltro(filtros.marca, () => limpiarCampo('filtro-marca')));
+    if (filtros.transmision) infoDiv.appendChild(crearChipFiltro(filtros.transmision, () => limpiarCampo('filtro-transmision')));
+    if (filtros.combustible) infoDiv.appendChild(crearChipFiltro(filtros.combustible, () => limpiarCampo('filtro-combustible')));
+    if (filtros.precio) infoDiv.appendChild(crearChipFiltro(filtros.precio, () => limpiarCampo('filtro-precio')));
 }
 
-// --- VENDIDOS AL FINAL (sin alterar el resto del orden) ---
+// --- DISPONIBLES -> RESERVADOS -> VENDIDOS ---
 function conVendidosAlFinal(lista) {
-    return [...lista].sort((a, b) => (a.vendido === true ? 1 : 0) - (b.vendido === true ? 1 : 0));
+    const prioridad = (a) => (a.vendido === true ? 2 : a.reservado === true ? 1 : 0);
+    return [...lista].sort((a, b) => prioridad(a) - prioridad(b));
 }
 
 // --- RENDERIZADO DE TARJETAS ---
-function renderizarTarjetas(lista, idContenedor, marcaActiva = '') {
+function renderizarTarjetas(lista, idContenedor, filtrosActivos = {}) {
     const contenedor = document.getElementById(idContenedor);
     if (!contenedor) return;
 
     lista = conVendidosAlFinal(lista);
 
-    actualizarInfoFiltros(lista.length, marcaActiva);
+    actualizarInfoFiltros(lista.length, filtrosActivos);
 
     if (lista.length === 0) {
-        contenedor.innerHTML = `<p class="col-span-full text-center text-gray-400 py-10 uppercase tracking-widest">No hay unidades disponibles</p>`;
+        if (idContenedor === 'contenedor-0km') {
+            contenedor.innerHTML = '';
+        } else {
+            contenedor.innerHTML = `
+                <div class="col-span-full text-center py-12 bg-[#1E1E1E] rounded-3xl border border-white/5 px-6">
+                    <p class="text-white text-lg font-bold uppercase tracking-widest mb-2">No encontramos unidades con esos filtros</p>
+                    <p class="text-gray-400 text-sm mb-6">Probá quitando alguno de los filtros activos o buscá otro modelo.</p>
+                    <button type="button" onclick="limpiarFiltros()" class="bg-red-600 hover:bg-red-500 text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest transition-colors">
+                        Ver todos los vehículos
+                    </button>
+                </div>`;
+        }
         return;
     }
 
     contenedor.innerHTML = lista.map((auto, index) => {
         const es0km = auto.km === 0;
-        const img2 = auto.imagenes[1] ? auto.imagenes[1] : auto.imagenes[0];
+        const img1 = auto.imagenes[0] || '';
+        const img2 = auto.imagenes[1] ? auto.imagenes[1] : img1;
         const precioMostrar = auto.precio === 0 ? "Consultar" :
             auto.moneda === "USD" ? `u$s ${auto.precio.toLocaleString('es-AR')}` :
             `$ ${auto.precio.toLocaleString('es-AR')}`;
 
-        const marcaUrl = auto.marca.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, '-');
-        const modeloUrl = auto.modelo.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, '-');
+        const marcaUrl = slugifySegment(auto.marca);
+        const modeloUrl = slugifySegment(auto.modelo);
         const urlFicha = `unidades/${marcaUrl}-${modeloUrl}.html`;
+
+        const marcaSegura = escapeHtml(auto.marca);
+        const modeloSeguro = escapeHtml(auto.modelo);
+        const anioSeguro = escapeHtml(auto.anio);
+        const altAuto = escapeHtml(`${auto.marca} ${auto.modelo} ${auto.anio}`);
 
         const msgWA = encodeURIComponent(`Hola! Me interesa el ${auto.marca} ${auto.modelo} ${auto.anio}`);
 
@@ -230,8 +395,8 @@ function renderizarTarjetas(lista, idContenedor, marcaActiva = '') {
                 class="group bg-[#1E1E1E] border-2 border-transparent ${bloqueado ? 'opacity-60 cursor-default' : 'hover:border-red-600 cursor-pointer'} rounded-3xl overflow-hidden shadow-md flex flex-col h-full mb-6 transition-all duration-300"
             >
                 <div class="relative w-full overflow-hidden h-60">
-                    <img src="${auto.imagenes[0]}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0" loading="lazy">
-                    <img src="${img2}" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110" loading="lazy">
+                    <img src="${escapeHtml(img1)}" alt="${altAuto}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0" loading="lazy">
+                    <img src="${escapeHtml(img2)}" alt="${altAuto}" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110" loading="lazy">
                     <div class="absolute top-4 right-4 z-10 ${esVendido ? 'bg-gray-600' : esReservado ? 'bg-orange-500' : es0km ? 'bg-black' : 'bg-red-600'} text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">
                         ${esVendido ? 'VENDIDO' : esReservado ? 'RESERVADO' : es0km ? '0 KM' : 'Usado'}
                     </div>
@@ -244,11 +409,11 @@ function renderizarTarjetas(lista, idContenedor, marcaActiva = '') {
 
                 <div class="p-5 flex flex-col justify-between flex-grow">
                     <div>
-                        <span class="text-white/50 text-[10px] font-black uppercase tracking-tighter">${auto.marca}</span>
-                        <h3 class="text-xl font-bold text-white leading-tight uppercase italic mb-2">${auto.modelo}</h3>
+                        <span class="text-white/50 text-[10px] font-black uppercase tracking-tighter">${marcaSegura}</span>
+                        <h3 class="text-xl font-bold text-white leading-tight uppercase italic mb-2">${modeloSeguro}</h3>
                         <div class="flex gap-4 text-sm text-[#B0B0B0] font-bold mb-4">
-                            <span>📅 ${auto.anio}</span>
-                            <span>${es0km ? '✨ Nuevo' : '🚀 ' + auto.km.toLocaleString() + ' KM'}</span>
+                            <span>📅 ${anioSeguro}</span>
+                            <span>${es0km ? '✨ Nuevo' : '🚀 ' + Number(auto.km).toLocaleString('es-AR') + ' KM'}</span>
                             <span>${auto.combustible === 'Diesel' ? '🛢️ Diesel' : '⛽ Nafta'}</span>
                         </div>
                     </div>
@@ -261,6 +426,7 @@ function renderizarTarjetas(lista, idContenedor, marcaActiva = '') {
                             href="https://wa.me/542944388443?text=${msgWA}"
                             onclick="event.stopPropagation()"
                             target="_blank"
+                            rel="noopener noreferrer"
                             class="flex items-center justify-center gap-2 w-full bg-green-700 hover:bg-green-600 text-white py-3 rounded-2xl font-bold transition-all duration-300 uppercase text-[10px] tracking-widest"
                         >
                             <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">

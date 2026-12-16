@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const km = parseInt((document.getElementById('car-km')?.textContent.trim() || '0').replace(/\./g, '')) || 0;
     const priceText = document.getElementById('car-price')?.textContent.trim() || '';
     const price = (priceText === 'Consultar') ? null : parseInt(priceText.replace(/\./g, '')) || null;
+    const currencyText = (document.getElementById('currency-label')?.textContent.trim() || '').toLowerCase();
+    const currency = (currencyText.includes('u$s') || currencyText.includes('usd')) ? 'USD' : 'ARS';
     const imgSrc = document.getElementById('main-img')?.src || '';
     const brand = name.split(' ')[0];
 
@@ -33,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (price) {
         schema.offers.price = price;
-        schema.offers.priceCurrency = "ARS";
+        schema.offers.priceCurrency = currency;
     }
 
     const script = document.createElement('script');

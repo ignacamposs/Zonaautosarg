@@ -31,6 +31,12 @@
                    class="text-xs font-bold px-3 py-1.5 rounded-full transition-colors {% if request.path.startswith('/gestionar') or request.path.startswith('/editar') %}bg-white/10 text-white{% else %}text-gray-400 hover:text-white{% endif %}">
                     Gestionar
                 </a>
+                {% if session.get('admin_auth') %}
+                <a href="/logout"
+                   class="text-xs font-bold px-3 py-1.5 rounded-full text-gray-400 hover:text-red-400 transition-colors">
+                    Salir
+                </a>
+                {% endif %}
             </nav>
         </div>
     </header>

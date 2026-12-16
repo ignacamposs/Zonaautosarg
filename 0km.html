@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unidades 0km | Zona Autos</title>
+    <title>Unidades 0km | Zona Autos Bariloche</title>
+    <meta name="description" content="Unidades 0km con garantía oficial y financiación en Bariloche. Consultá disponibilidad y entrega en Zona Autos.">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="canonical" href="https://zonaautosarg.com/0km.html">
@@ -29,13 +30,20 @@
                 </a>
             </div>
 
-            <nav class="hidden md:block">
-                <ul class="flex items-center gap-8 text-white">
-                    <li><a href="index.html" class="relative text-white/70 hover:text-white text-[13px] font-bold uppercase tracking-widest transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Inicio</a></li>
-                    <li><a href="catalogo.html" class="relative text-white/70 hover:text-white text-[13px] font-bold uppercase tracking-widest transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Autos Usados</a></li>
-                    <li><a href="0km.html" class="bg-red-700 px-4 py-2 rounded-full font-bold text-[13px] uppercase tracking-widest shadow-[0_0_20px_rgba(220,38,38,0.4)]">0 km</a></li>
-                    <li><a href="contact.html" class="relative text-white/70 hover:text-white text-[13px] font-bold uppercase tracking-widest transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Contacto</a></li>
+            <nav class="hidden md:flex items-center gap-5 lg:gap-7">
+                <ul class="flex items-center gap-5 lg:gap-7 text-white">
+                    <li><a href="index.html" class="relative text-white/70 hover:text-white text-[12px] lg:text-[13px] font-bold uppercase tracking-widest transition-colors whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Inicio</a></li>
+                    <li><a href="catalogo.html" class="relative text-white/70 hover:text-white text-[12px] lg:text-[13px] font-bold uppercase tracking-widest transition-colors whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Autos Usados</a></li>
+                    <li><a href="0km.html" class="bg-red-700 px-4 py-2 rounded-full font-bold text-[12px] lg:text-[13px] uppercase tracking-widest shadow-[0_0_20px_rgba(220,38,38,0.4)] whitespace-nowrap">0 km</a></li>
+                    <li><a href="contact.html" class="relative text-white/70 hover:text-white text-[12px] lg:text-[13px] font-bold uppercase tracking-widest transition-colors whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-0 after:bg-red-600 after:transition-all after:duration-300 hover:after:w-full">Contacto</a></li>
                 </ul>
+
+                <form class="nav-search-form flex items-center bg-white/10 focus-within:bg-white/15 border border-white/10 focus-within:border-red-500/70 rounded-full pl-3.5 pr-1.5 py-1 transition-all">
+                    <input type="search" placeholder="Buscar auto..." aria-label="Buscar vehículo" class="w-28 lg:w-40 bg-transparent text-xs text-white placeholder:text-white/50 outline-none" />
+                    <button type="submit" aria-label="Buscar" class="p-1.5 rounded-full text-white/70 hover:text-white hover:bg-red-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" /></svg>
+                    </button>
+                </form>
             </nav>
 
             <button id="menu-btn" class="flex flex-col gap-1.5 md:hidden p-2 z-[120]" aria-label="Abrir menú">
@@ -46,6 +54,12 @@
         </div>
 
         <div id="mobile-menu" class="hidden fixed top-24 left-1/2 -translate-x-1/2 w-[90%] bg-[#282828]/95 backdrop-blur-md rounded-3xl p-6 z-[105] md:hidden shadow-2xl flex-col gap-5 text-center transition-all duration-300">
+            <form class="nav-search-form flex items-center bg-white/10 border border-white/10 focus-within:border-red-500 rounded-full pl-4 pr-1.5 py-1.5">
+                <input type="search" placeholder="Buscar auto (ej: Corolla, 4x4)..." aria-label="Buscar vehículo" class="flex-1 bg-transparent text-sm text-white placeholder:text-white/50 outline-none" />
+                <button type="submit" aria-label="Buscar" class="p-2 rounded-full bg-red-600 text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" /></svg>
+                </button>
+            </form>
             <a href="index.html" class="text-white/70 text-lg uppercase tracking-wider py-2 border-b border-white/5">Inicio</a>
             <a href="catalogo.html" class="text-white/70 text-lg uppercase tracking-wider py-2 border-b border-white/5">Autos Usados</a>
             <a href="0km.html" class="text-white text-lg font-bold uppercase tracking-wider py-2 border-b border-white/5">0 km</a>
@@ -57,7 +71,7 @@
         <div class="flex flex-col items-center mb-16">
             <h1 class="text-white text-5xl md:text-7xl font-black italic uppercase tracking-tighter text-center">Unidades 0km</h1>
             <div class="h-1 w-24 bg-red-600 mt-4"></div>
-            <p class="text-gray-400 font-bold uppercase tracking-[0.2em] mt-6 text-sm">Garantía oficial • Entrega inmediata • Financiación</p>
+            <p class="text-gray-400 font-bold uppercase tracking-[0.2em] mt-6 text-sm text-center">Garantía oficial • Gestión a pedido • Financiación</p>
         </div>
 
         <div id="contenedor-0km" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -65,6 +79,44 @@
                 <p class="text-white text-xl animate-pulse uppercase tracking-widest font-light">Buscando unidades nuevas...</p>
             </div>
         </div>
+
+        <section class="mt-8 bg-[#1E1E1E] border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="inline-block bg-red-600/20 text-red-400 border border-red-600/30 px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest mb-4">
+                    0km a Pedido en Bariloche
+                </span>
+                <h2 class="text-white text-3xl md:text-4xl font-black uppercase italic tracking-tight mb-4">
+                    ¿Buscás un 0km específico?
+                </h2>
+                <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-8">
+                    Conseguimos la unidad que necesitás por pedido directo, con toma de tu usado al mejor valor del mercado y opciones de financiación.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 text-left">
+                    <div class="bg-[#282828] p-5 rounded-2xl border border-white/5">
+                        <p class="text-white font-bold text-sm uppercase tracking-wider mb-1">Garantía Oficial</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">Unidades patentadas listas para retirar con respaldo de fábrica.</p>
+                    </div>
+                    <div class="bg-[#282828] p-5 rounded-2xl border border-white/5">
+                        <p class="text-white font-bold text-sm uppercase tracking-wider mb-1">Tomamos tu Usado</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">Tasación rápida y transparente para entregarlo en parte de pago.</p>
+                    </div>
+                    <div class="bg-[#282828] p-5 rounded-2xl border border-white/5">
+                        <p class="text-white font-bold text-sm uppercase tracking-wider mb-1">Financiación</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">Armamos cuotas fijas o prendarias adaptadas a tu operación.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://wa.me/542944388443?text=Hola%20Zona%20Autos!%20Quiero%20consultar%20por%20un%200km%20a%20pedido." target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#128C7E] text-white px-7 py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all shadow-lg">
+                        Consultar 0km por WhatsApp
+                    </a>
+                    <a href="catalogo.html" class="bg-red-600 hover:bg-red-500 text-white px-7 py-4 rounded-2xl font-bold text-xs uppercase tracking-widest transition-all">
+                        Ver Usados Seleccionados
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
 
@@ -79,8 +131,8 @@
                 <h3 class="text-lg font-bold mb-6 uppercase tracking-wider">Explorar</h3>
                 <ul class="space-y-4 text-gray-400">
                     <li><a href="catalogo.html" class="hover:text-red-600">Usados Seleccionados</a></li>
-                    <li><a href="#" class="hover:text-red-600">Financiación</a></li>
-                    <li><a href="#" class="hover:text-red-600">Vende tu Auto</a></li>
+                    <li><a href="contact.html" class="hover:text-red-600">Financiación</a></li>
+                    <li><a href="contact.html" class="hover:text-red-600">Vende tu Auto</a></li>
                 </ul>
             </div>
             <div class="text-center md:text-left">
@@ -99,7 +151,7 @@
         </div>
         </div>
         <div class="mt-16 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-            <p>&copy; 2026 Ignacio Campos - Todos los derechos reservados.</p>
+            <p>&copy; 2026 Zona Autos &middot; Desarrollado por <a href="https://portfolio-igna-campos.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#ff6600] underline underline-offset-4 decoration-white/20 hover:decoration-[#ff6600] transition-colors">Ignacio Campos</a></p>
         </div>
     </footer>
 
@@ -113,7 +165,7 @@
 
     <script src="index.js"></script>
     <!-- Floating WhatsApp -->
-    <a href="https://wa.me/542944388443" target="_blank" aria-label="Consultar por WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#128C7E] text-white p-4 rounded-full shadow-2xl shadow-green-900/40 transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center">
+    <a href="https://wa.me/542944388443" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#128C7E] text-white p-4 rounded-full shadow-2xl shadow-green-900/40 transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center">
         <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 </body>

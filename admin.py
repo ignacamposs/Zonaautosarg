@@ -8,6 +8,7 @@ Railway: detectado automáticamente por GITHUB_TOKEN env var.
 
 import os
 import re
+import hmac
 import base64
 import json as json_module
 import tempfile
@@ -70,9 +71,51 @@ else:
     CARPETA_IMG = _CARPETA_IMG_LOCAL
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "zonautos-admin-2026")
+app.secret_key = os.getenv("SECRET_KEY") or os.urandom(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=IS_RAILWAY,
+)
 
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 SITE_BASE = "https://zonaautosarg.com/"
+
+
+@app.before_request
+def _require_admin_auth():
+    if request.endpoint in ("login", "static"):
+        return None
+    # En local sin ADMIN_PASSWORD configurada se permite acceso directo; en Railway siempre se exige.
+    if not ADMIN_PASSWORD:
+        if IS_RAILWAY:
+            return (
+                "ADMIN_PASSWORD no configurada en las variables de entorno.",
+                503,
+            )
+        return None
+    if not session.get("admin_auth"):
+        return redirect(url_for("login"))
+    return None
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if not ADMIN_PASSWORD and not IS_RAILWAY:
+        return redirect(url_for("home"))
+    if request.method == "POST":
+        pwd = request.form.get("password", "")
+        if ADMIN_PASSWORD and hmac.compare_digest(pwd, ADMIN_PASSWORD):
+            session["admin_auth"] = True
+            return redirect(url_for("home"))
+        flash("Contraseña incorrecta.")
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.pop("admin_auth", None)
+    return redirect(url_for("login"))
 
 @app.template_filter("miles")
 def miles_filter(n):
@@ -385,6 +428,8 @@ def exito():
 @app.route("/analizar/<filename>")
 def analizar(filename):
     try:
+        if Path(filename).name != filename:
+            return {"error": "Nombre de archivo inválido"}, 400
         image_path = CARPETA_IMG / filename
         if not image_path.exists():
             return {"error": "Imagen no encontrada"}, 404
@@ -461,6 +506,9 @@ def gestionar():
 
 @app.route("/estado/<int:auto_id>/<estado>")
 def cambiar_estado(auto_id, estado):
+    if estado not in ("disponible", "vendido", "reservado"):
+        flash("Estado inválido.")
+        return redirect(url_for("gestionar"))
     try:
         autos = _cargar_autos()
         auto  = next((a for a in autos if a["id"] == auto_id), None)
